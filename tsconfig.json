@@ -12,6 +12,13 @@
     "jsxImportSource": "hono/jsx",
     "outDir": "./dist",
     "alwaysStrict": true,
+    "baseUrl": "./src",
+    "paths": {
+      "@/*": ["./*"],
+      "@/application/*": ["application/*"],
+      "@/domain/*": ["domain/*"],
+      "@/infrastructure/*": ["infrastructure/*"]
+    }
   },
   "exclude": ["node_modules"]
 }
