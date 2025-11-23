@@ -1,15 +1,20 @@
 import { serve } from '@hono/node-server'
 import { Hono } from 'hono'
+import { env } from './infrastructure/config/env'
 
 const app = new Hono()
 
 app.get('/', (c) => {
-  return c.text('Hello Hono!')
+  return c.json({ 
+    message: 'Hello Hono!',
+    environment: env.NODE_ENV
+  })
 })
 
 serve({
   fetch: app.fetch,
-  port: 3000
+  port: env.PORT
 }, (info) => {
-  console.log(`Server is running on http://localhost:${info.port}`)
+  console.log(`Server running on http://localhost:${info.port}`)
+  console.log(`Environment: ${env.NODE_ENV}`)
 })
