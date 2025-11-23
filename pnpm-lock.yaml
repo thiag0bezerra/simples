@@ -27,6 +27,9 @@ importers:
       '@types/node':
         specifier: ^20.11.17
         version: 20.19.25
+      dotenv:
+        specifier: ^17.2.3
+        version: 17.2.3
       kysely-codegen:
         specifier: ^0.19.0
         version: 0.19.0(better-sqlite3@12.4.6)(kysely@0.28.8)(typescript@5.9.3)
